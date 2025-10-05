@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TPV - Venta por Mayor</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="estilos_tpv.css"> 
+</head>
+<body>
+    <div id="tpv-app" class="tpv-mode-mayor">
+        
+        <div class="catalogo">
+            <div class="logo-container">
+                <a href="index.html" class="btn-regresar">
+                    <i class="fas fa-arrow-left"></i> Regresar
+                </a>
+                
+                <h2 id="logo-refresco" onclick="reiniciarVenta()">VENTA MAYOR / TPV</h2>
+                
+                <div style="width: 95.8px;"></div>
+            </div>
+            
+            <div class="controles-venta">
+                <label for="tipoVenta" style="font-weight: bold; color: #343a40;">Modo Actual:</label>
+                <select id="tipoVenta" disabled><option value="mayor">Venta x Mayor (Cajas/Pallets)</option></select>
+            </div>
+
+            <div class="producto-grid">
+                <div class="tarjeta-producto" data-nombre="Cristal" data-formato="600ml" data-precio-unidad="6.50" data-precio-caja="150.00">
+                    <h4>Cristal 🇵🇪 - Botella</h4>
+                    <span>600ml (Caja x 24 und)</span>
+                    <p>S/ 6.50 <span>/ Caja S/ 150.00</span></p>
+                    <span class="stock-label">Stock: 450 und.</span>
+                </div>
+                
+                <div class="tarjeta-producto" data-nombre="Cristal" data-formato="Lata 355ml" data-precio-unidad="4.00" data-precio-caja="92.00">
+                    <h4>Cristal 🇵🇪 - Lata</h4>
+                    <span>355ml (Caja x 24 und)</span>
+                    <p>S/ 4.00 <span>/ Caja S/ 92.00</span></p>
+                    <span class="stock-label">Stock: 720 und.</span>
+                </div>
+
+                <div class="tarjeta-producto" data-nombre="Pilsen Callao" data-formato="630ml" data-precio-unidad="7.00" data-precio-caja="160.00">
+                    <h4>Pilsen Callao 🇵🇪 - Botella</h4>
+                    <span>630ml (Caja x 24 und)</span>
+                    <p>S/ 7.00 <span>/ Caja S/ 160.00</span></p>
+                    <span class="stock-label">Stock: 310 und.</span>
+                </div>
+
+                <div class="tarjeta-producto" data-nombre="Pilsen Callao" data-formato="Lata 355ml" data-precio-unidad="4.50" data-precio-caja="105.00">
+                    <h4>Pilsen Callao 🇵🇪 - Lata</h4>
+                    <span>355ml (Caja x 24 und)</span>
+                    <p>S/ 4.50 <span>/ Caja S/ 105.00</span></p>
+                    <span class="stock-label">Stock: 680 und.</span>
+                </div>
+
+                <div class="tarjeta-producto" data-nombre="Cerveza Trigo" data-formato="600ml" data-precio-unidad="12.00" data-precio-caja="280.00">
+                    <h4>Cerveza Trigo - Botella</h4>
+                    <span>600ml (Caja x 24 und)</span>
+                    <p>S/ 12.00 <span>/ Caja S/ 280.00</span></p>
+                    <span class="stock-label">Stock: 95 und.</span>
+                </div>
+                
+                <div class="tarjeta-producto" data-nombre="Cerveza Trigo" data-formato="Lata 473ml" data-precio-unidad="8.50" data-precio-caja="200.00">
+                    <h4>Cerveza Trigo - Lata</h4>
+                    <span>473ml (Caja x 24 und)</span>
+                    <p>S/ 8.50 <span>/ Caja S/ 200.00</span></p>
+                    <span class="stock-label">Stock: 180 und.</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="carrito">
+            <h2 class="titulo">🛒 Carrito de Venta</h2>
+            <p id="modo-seleccionado" style="font-style: italic; color: #aaa;">Modo Actual: Venta por Mayor (Caja)</p>
+            
+            <div id="control-descuento" style="display: none; padding: 10px; background: #555; border-radius: 5px; margin-bottom: 10px;">
+                <label for="descuento-personal" style="display: block; margin-bottom: 5px;">Descuento (%) Personalizado:</label>
+                <input type="number" id="descuento-personal" value="0" min="0" max="100" style="width: 100%; padding: 5px; box-sizing: border-box; color: #333;" onchange="renderizarCarrito()">
+            </div>
+            
+            <div id="carrito-items"></div>
+            
+            <div class="total-container">
+                <div class="carrito-item" style="font-size: 1.6em; margin-top: 10px;">
+                    <strong>TOTAL A PAGAR:</strong>
+                    <strong id="total-a-pagar">S/ 0.00</strong>
+                </div>
+            </div>
+            
+            <button class="btn-checkout">Completar Venta / Emitir Factura</button>
+        </div>
+    </div>
+    
+    <div id="pagoModal" style="display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; overflow: auto; background-color: rgba(0,0,0,0.4);">
+        
+        <div style="background-color: #fefefe; margin: 15% auto; padding: 25px; border: 1px solid #888; width: 350px; border-radius: 8px;">
+            
+            <h3 style="margin-top: 0; color: #d9534f; text-align: center;">Detalles de Pago</h3>
+            <hr>
+
+            <div style="margin-bottom: 15px;">
+                <label style="display: block; font-weight: bold; margin-bottom: 5px;">Total a Pagar:</label>
+                <input type="text" id="montoTotalPago" readonly style="width: 100%; padding: 10px; font-size: 1.2em; text-align: right; background-color: #eee; border: 1px solid #ccc; box-sizing: border-box;">
+            </div>
+
+            <div style="margin-bottom: 15px;">
+                <label for="metodoPago" style="display: block; font-weight: bold; margin-bottom: 5px;">Método de Pago:</label>
+                <select id="metodoPago" style="width: 100%; padding: 10px; border: 1px solid #ccc;">
+                    <option value="efectivo">Efectivo</option>
+                    <option value="transferencia">Transferencia Bancaria</option>
+                </select>
+            </div>
+            
+            <div id="efectivoGroup" style="margin-bottom: 15px;">
+                <label for="montoEfectivo" style="display: block; font-weight: bold; margin-bottom: 5px;">Monto Recibido (Efectivo):</label>
+                <input type="number" id="montoEfectivo" step="0.01" min="0" style="width: 100%; padding: 10px; border: 1px solid #ccc; box-sizing: border-box;">
+            </div>
+
+            <div style="padding: 10px; background-color: #f8f8f8; border-radius: 5px; margin-bottom: 20px; border: 1px dashed #ccc;">
+                <strong style="display: block;">VUELTO:</strong>
+                <span id="vueltoDisplay" style="font-size: 1.5em; font-weight: bold;">S/ 0.00</span>
+            </div>
+            
+            <div style="display: flex; gap: 10px;">
+                <button id="btnPagarModal" style="flex-grow: 1; padding: 10px; background-color: #28a745; color: white; border: none; border-radius: 5px; cursor: pointer;">
+                    <i class="fas fa-money-check"></i> Pagar y Emitir
+                </button>
+                <button onclick="cerrarModalPago()" style="flex-grow: 1; padding: 10px; background-color: #6c757d; color: white; border: none; border-radius: 5px; cursor: pointer;">
+                    Cancelar
+                </button>
+            </div>
+
+        </div>
+    </div>
+    <div id="reciboModal" style="display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; overflow: auto; background-color: rgba(0,0,0,0.4);">
+        
+        <div style="background-color: #fefefe; margin: 10% auto; padding: 20px; border: 1px solid #888; width: 400px; border-radius: 8px;">
+            
+            <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #ccc; padding-bottom: 10px;">
+                <h2 style="margin: 0; color: #1f3a93;">Recibo de Venta (Voucher)</h2>
+                <span onclick="cerrarRecibo()" style="color: #aaa; font-size: 28px; font-weight: bold; cursor: pointer;">&times;</span>
+            </div>
+            
+            <div id="reciboContenido" style="margin-top: 15px; background: #fff; padding: 10px; border: 1px solid #eee;">
+                </div>
+
+            <div style="margin-top: 20px; display: flex; gap: 10px;">
+                <button onclick="imprimirRecibo()" style="flex-grow: 1; padding: 10px; background-color: #007bff; color: white; border: none; border-radius: 5px; cursor: pointer;">
+                    <i class="fas fa-print"></i> Imprimir Recibo / PDF
+                </button>
+                <button onclick="cerrarRecibo()" style="flex-grow: 1; padding: 10px; background-color: #6c757d; color: white; border: none; border-radius: 5px; cursor: pointer;">
+                    Cerrar
+                </button>
+            </div>
+
+        </div>
+    </div>
+    <script src="logica_tpv.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            inicializarTPV('mayor');
+        });
+    </script>
+</body>
+</html>

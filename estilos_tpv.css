@@ -1,0 +1,77 @@
+/* estilos_tpv.css */
+
+/* Estilos TPV */
+body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; height: 100vh; margin: 0; background-color: #f0f2f5; }
+#tpv-app { display: flex; height: 100vh; } 
+.catalogo { flex: 3; padding: 25px; background-color: #fff; overflow-y: scroll; }
+.carrito { flex: 1; padding: 25px; background-color: #1a1a1a; color: white; border-left: 5px solid #d9534f; display: flex; flex-direction: column; }
+.titulo { text-align: center; color: #d9534f; margin-bottom: 20px; }
+
+/* Estilo para el Contenedor del Logo (Regresar + Título + Reinicio) */
+.logo-container {
+    display: flex;
+    justify-content: space-between; /* Distribuye el botón y el título */
+    align-items: center;
+    margin-bottom: 20px;
+    padding: 0 10px; 
+    cursor: default; /* Quitar cursor de pointer */
+}
+
+/* Estilo del Botón de Regresar */
+.btn-regresar {
+    background: #5a6268; /* Color gris oscuro */
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    text-decoration: none;
+    font-size: 0.9em;
+    transition: background-color 0.2s;
+    white-space: nowrap; /* Evita que el texto se rompa */
+}
+.btn-regresar:hover {
+    background: #4e555b;
+}
+
+/* Estilo del Título/Botón de Reinicio (H2) */
+.logo-container h2 { 
+    color: #1f3a93; 
+    padding: 10px 20px; 
+    border: 2px solid #1f3a93; 
+    border-radius: 5px; 
+    margin: 0; /* Ajuste para centrar correctamente */
+    display: inline-block;
+    cursor: pointer; /* Lo mantenemos clickable para reiniciar */
+    transition: background-color 0.3s;
+}
+.logo-container h2:hover { background-color: #e6e6e6; }
+
+/* Controles */
+.controles-venta { margin-bottom: 30px; padding: 15px; background: #e9ecef; border-radius: 8px; border-left: 5px solid #007bff; }
+.controles-venta select { padding: 8px; border-radius: 4px; border: 1px solid #ccc; width: 100%; }
+
+/* Grid y Tarjetas */
+.producto-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; }
+.tarjeta-producto { 
+    border: 1px solid #dee2e6; padding: 15px; border-radius: 10px; text-align: center; 
+    cursor: pointer; transition: transform 0.2s, box-shadow 0.2s; background-color: #ffffff;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+.tarjeta-producto:hover { 
+    transform: translateY(-3px); 
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+    border-color: #d9534f;
+}
+.tarjeta-producto h4 { margin: 5px 0 8px; color: #343a40; }
+.tarjeta-producto p { font-weight: bold; color: #d9534f; font-size: 1.1em; line-height: 1.2; }
+.tarjeta-producto p span { font-size: 0.8em; font-weight: normal; color: #555; }
+.stock-label { font-size: 0.85em; color: #28a745; display: block; margin-top: 5px; }
+
+
+/* Carrito */
+#carrito-items { overflow-y: auto; flex-grow: 1; padding: 10px 0; } 
+.carrito-item { border-bottom: 1px dashed #555; padding: 10px 0; display: flex; justify-content: space-between; font-size: 0.95em;}
+.total-container { margin-top: 15px; padding-top: 15px; border-top: 2px solid #d9534f; flex-shrink: 0; }
+.btn-checkout { width: 100%; padding: 15px; background-color: #007bff; color: white; border: none; border-radius: 5px; font-size: 1.2em; cursor: pointer; margin-top: 15px; }
+.btn-checkout:hover { background-color: #0056b3; }
